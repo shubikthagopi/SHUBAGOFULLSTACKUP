@@ -1,0 +1,1 @@
+import React from 'react'; export default function App(){ return (<div className='p-6 bg-gray-900 min-h-screen text-white'><h1 className='text-2xl'>SHUBAGO</h1><p>Frontend scaffold — connect to API at http://localhost:4000</p></div>); }

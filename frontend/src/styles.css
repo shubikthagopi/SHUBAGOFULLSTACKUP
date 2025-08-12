@@ -1,0 +1,2 @@
+/* Tailwind entry - run tailwind build when setting up */
+@tailwind base; @tailwind components; @tailwind utilities; body{font-family:Inter,system-ui;}

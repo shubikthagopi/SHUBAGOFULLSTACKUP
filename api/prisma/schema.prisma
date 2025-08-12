@@ -1,0 +1,38 @@
+generator client { provider = "prisma-client-js" }
+datasource db { provider = "postgresql"; url = env("DATABASE_URL") }
+
+model User {
+  id String @id @default(cuid())
+  email String @unique
+  password String
+  role String @default("CASHIER")
+  name String?
+  createdAt DateTime @default(now())
+}
+
+model Product {
+  id String @id @default(cuid())
+  sku String @unique
+  name String
+  price Float
+  cost Float
+  stock Int @default(0)
+}
+
+model Invoice {
+  id String @id @default(cuid())
+  customer String?
+  subtotal Float
+  tax Float
+  total Float
+  createdAt DateTime @default(now())
+}
+
+model InvoiceItem {
+  id String @id @default(cuid())
+  invoiceId String
+  productId String
+  qty Int
+  price Float
+  gst Float
+}
